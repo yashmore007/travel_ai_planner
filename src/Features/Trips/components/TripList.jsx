@@ -1,12 +1,34 @@
 import useTripStore from "../stores/tripStore";
+
 const TripList = () => {
   const trips = useTripStore((state) => state.trips);
   const deleteTrip = useTripStore((state) => state.deleteTrip);
 
+  const calculateDuration = (startDate, endDate) => {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const days = Math.ceil((end - start) / (1000 * 60 * 60 * 24)) + 1;
+    return days;
+  };
+
   if (trips.length === 0) {
     return (
-      <div className="text-center py-12 text-gray-500">
-        <p className="text-xl">No trips yet. Create your first adventure!</p>
+      <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+        <svg
+          className="mx-auto h-12 w-12 text-gray-400"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"
+          />
+        </svg>
+        <p className="mt-4 text-xl text-gray-600 font-medium">No trips yet</p>
+        <p className="mt-2 text-gray-500">Create your first adventure! ✈️</p>
       </div>
     );
   }
@@ -21,6 +43,9 @@ const TripList = () => {
               <p className="text-gray-600 mt-1">📍 {trip.destination}</p>
               <p className="text-sm text-gray-500 mt-2">
                 {trip.startDate} → {trip.endDate}
+                <span className="ml-2 text-blue-600 font-medium">
+                  ({calculateDuration(trip.startDate, trip.endDate)} days)
+                </span>
               </p>
             </div>
             <button

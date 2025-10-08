@@ -7,16 +7,47 @@ const AddTripForm = () => {
   const [destination, setDestination] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [errors, setErrors] = useState({});
 
   const addTrip = useTripStore((state) => state.addTrip);
+
+  const validateForm = () => {
+    const errors = {};
+
+    if (!title.trim()) {
+      errors.title = "Trip title is required";
+    }
+
+    if (!destination.trim()) {
+      errors.destination = "destination is required";
+    }
+
+    if (!startDate) {
+      errors.startDate = "start date is required";
+    }
+
+    if (!endDate) {
+      errors.endDate = "end date is required";
+    }
+
+    if (startDate && endDate && new Date(endDate) < new Date(startDate)) {
+      errors.endDate = "end date must be after the start date";
+    }
+
+    return errors;
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!destination) {
-      alert("destination is required");
+    const validationErrors = validateForm();
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
       return;
     }
+
+    setErrors({});
 
     addTrip({ title, destination, startDate, endDate });
 
@@ -46,6 +77,9 @@ const AddTripForm = () => {
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="e.g., Summer Japan Trip"
             />
+            {errors.title && (
+              <p className="text-red-500 text-sm mt-1">{errors.title}</p>
+            )}
           </div>
 
           <div>
@@ -59,6 +93,9 @@ const AddTripForm = () => {
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="e.g., Tokyo, Japan"
             />
+            {errors.destination && (
+              <p className="text-red-500 text-sm mt-1">{errors.destination}</p>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -72,6 +109,9 @@ const AddTripForm = () => {
                 onChange={(e) => setStartDate(e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
+              {errors.startDate && (
+                <p className="text-red-500 text-sm mt-1">{errors.startDate}</p>
+              )}
             </div>
 
             <div>
@@ -84,6 +124,9 @@ const AddTripForm = () => {
                 onChange={(e) => setEndDate(e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
+              {errors.endDate && (
+                <p className="text-red-500 text-sm mt-1">{errors.endDate}</p>
+              )}
             </div>
           </div>
 
