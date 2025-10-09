@@ -34,6 +34,15 @@ const useTripStore = create((set) => {
         };
       });
     },
+    updateTrip: (id, updatedData) => {
+      set((state) => {
+        const newTrips = state.trips.map((trip) =>
+          trip.id === id ? { ...trip, ...updatedData } : trip
+        );
+        saveToLocalStorage(newTrips);
+        return { trips: newTrips };
+      });
+    },
 
     deleteTrip: (id) => {
       set((state) => {

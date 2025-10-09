@@ -58,7 +58,7 @@ const AddTripForm = () => {
   };
 
   return (
-    <div className="w-[100vw] h-[100vh] flex justify-center items-center">
+    <div className="w-[100vw] h-[100vh] flex justify-around items-center">
       <form
         onSubmit={handleSubmit}
         className="bg-white p-6 rounded-lg shadow-md max-w-md"
@@ -136,10 +136,10 @@ const AddTripForm = () => {
           >
             Create Trip
           </button>
-
-          <TripList />
         </div>
       </form>
+
+      <TripList />
     </div>
   );
 };

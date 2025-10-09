@@ -1,8 +1,10 @@
 import useTripStore from "../stores/tripStore";
+import { useNavigate } from "react-router-dom";
 
 const TripList = () => {
   const trips = useTripStore((state) => state.trips);
   const deleteTrip = useTripStore((state) => state.deleteTrip);
+  const navigate = useNavigate();
 
   const calculateDuration = (startDate, endDate) => {
     const start = new Date(startDate);
@@ -34,9 +36,15 @@ const TripList = () => {
   }
 
   return (
-    <div className="grid gap-4 mt-6">
+    <div className="grid gap-6 mt-6 bg-white p-6 rounded-lg shadow-md hover:shadow-lg h-96 transition-all cursor-pointer overflow-auto">
       {trips.map((trip) => (
-        <div key={trip.id} className="bg-white p-6 rounded-lg shadow-md">
+        <div
+          onClick={() => {
+            navigate(`/trips/${trip.id}`);
+          }}
+          key={trip.id}
+          className="bg-white p-6 rounded-lg shadow-md"
+        >
           <div className="flex justify-between items-start">
             <div>
               <h3 className="text-xl font-bold text-gray-900">{trip.title}</h3>
@@ -49,7 +57,10 @@ const TripList = () => {
               </p>
             </div>
             <button
-              onClick={() => deleteTrip(trip.id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                deleteTrip(trip.id);
+              }}
               className="text-red-600 hover:text-red-800 font-medium"
             >
               Delete

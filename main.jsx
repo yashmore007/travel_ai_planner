@@ -3,7 +3,8 @@ import "./index.css";
 import App from "./App.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import AddTripForm from "./src/Features/Trips/components/AddTripForm.jsx";
-import TripList from "./src/Features/Trips/components/tripList.jsx";
+import TripDetails from "./src/Features/Trips/components/TripDetails.jsx";
+import EditTripPage from "./src/Features/Trips/components/EditTripPage.jsx";
 
 const router = createBrowserRouter([
   {
@@ -13,6 +14,15 @@ const router = createBrowserRouter([
   {
     path: "/trips",
     element: <AddTripForm />,
+  },
+
+  {
+    path: "/trips/:tripId",
+    element: <TripDetails />,
+  },
+  {
+    path: "/trips/:tripId/edit",
+    element: <EditTripPage />,
   },
 ]);
 
