@@ -1,11 +1,9 @@
-import { useNavigate } from "react-router-dom";
 import useTripStore from "../stores/tripStore";
 import TripForm from "./TripForm";
 import TripList from "../components/TripList";
 
 function AddTripForm() {
   const addTrip = useTripStore((state) => state.addTrip);
-  const navigate = useNavigate();
 
   const handleSubmit = (formData) => {
     addTrip(formData);
